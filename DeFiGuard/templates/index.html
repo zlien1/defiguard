@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeFiGuard — DeFi 资产转移风险分析</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+        🛡️ DeFiGuard
+      </a>
+      <span class="text-light small">Solidity 资产转移风险静态分析</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-5 text-center">
+            <h1 class="h3 mb-3">上传 Solidity 合约</h1>
+            <p class="text-muted mb-4">
+              分析智能合约中的资产转移风险：危险 transfer、低级调用、重入、权限控制等
+            </p>
+            <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+              <div class="mb-3">
+                <input class="form-control form-control-lg" type="file" name="file" accept=".sol" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg px-5">
+                上传并分析
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {% if samples %}
+        <div class="card shadow-sm border-0 mt-4">
+          <div class="card-header bg-white">
+            <strong>示例合约</strong>
+          </div>
+          <ul class="list-group list-group-flush">
+            {% for s in samples %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><code>{{ s }}</code></span>
+              <a href="{{ url_for('analyze_sample', name=s) }}" class="btn btn-sm btn-outline-primary">分析</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="row mt-4 g-3">
+          <div class="col-md-4">
+            <div class="feature-box">
+              <h6>Rule001</h6>
+              <small class="text-muted">危险 transfer / send / call&#123;value&#125;</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-box">
+              <h6>Rule002-004</h6>
+              <small class="text-muted">低级调用 / CEI / 重入</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-box">
+              <h6>Rule005-006</h6>
+              <small class="text-muted">权限控制 / 资产函数识别</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-4 mt-5">
+    DeFiGuard — 毕业课程项目原型
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

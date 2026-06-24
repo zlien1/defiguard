@@ -1,0 +1,56 @@
+body {
+  background: #f0f2f5;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.feature-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-size: .875rem;
+  margin-top: .25rem;
+}
+
+.badge-risk {
+  font-size: 1.5rem;
+  padding: .35rem .75rem;
+  border-radius: 8px;
+}
+
+.badge-safe { background: #198754; color: #fff; }
+.badge-low { background: #20c997; color: #fff; }
+.badge-medium { background: #ffc107; color: #212529; }
+.badge-high { background: #fd7e14; color: #fff; }
+.badge-critical { background: #dc3545; color: #fff; }
+
+.severity-critical, .severity-high { background: #dc3545; }
+.severity-medium { background: #fd7e14; }
+.severity-low { background: #ffc107; color: #212529; }
+.severity-info { background: #6c757d; }
+
+.risk-safe .stat-value { color: #198754; }
+.risk-low .stat-value { color: #20c997; }
+.risk-medium .stat-value { color: #ffc107; }
+.risk-high .stat-value { color: #fd7e14; }
+.risk-critical .stat-value { color: #dc3545; }
+
+.card { border-radius: 12px; }

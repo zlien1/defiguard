@@ -1,0 +1,527 @@
+{
+  "filename": "8887b5e7_VulnerableBank.sol",
+  "generated_at": "2026-06-24T05:28:48.347620+00:00",
+  "score": 0,
+  "risk": "Critical",
+  "finding_count": 9,
+  "asset_function_count": 3,
+  "findings": [
+    {
+      "rule_id": "RULE001",
+      "rule_name": "Dangerous Transfer",
+      "severity": "Medium",
+      "message": "Dangerous ETH transfer via .call{value:}",
+      "function": "withdraw",
+      "contract": "VulnerableBank",
+      "line": 21,
+      "target": "msg.sender",
+      "detail": "msg.sender.call{value: ...}",
+      "weight": 10
+    },
+    {
+      "rule_id": "RULE001",
+      "rule_name": "Dangerous Transfer",
+      "severity": "Medium",
+      "message": "Dangerous ETH transfer via .transfer()",
+      "function": "emergencyWithdraw",
+      "contract": "VulnerableBank",
+      "line": 28,
+      "target": "payable(msg.sender)",
+      "detail": "payable(msg.sender).transfer()",
+      "weight": 10
+    },
+    {
+      "rule_id": "RULE001",
+      "rule_name": "Dangerous Transfer",
+      "severity": "Medium",
+      "message": "Dangerous ETH transfer via .transfer()",
+      "function": "sendReward",
+      "contract": "VulnerableBank",
+      "line": 32,
+      "target": "to",
+      "detail": "to.transfer()",
+      "weight": 10
+    },
+    {
+      "rule_id": "RULE002",
+      "rule_name": "Low Level Call",
+      "severity": "High",
+      "message": "Low-level call .delegatecall() detected",
+      "function": "delegateOps",
+      "contract": "VulnerableBank",
+      "line": 36,
+      "target": "target",
+      "detail": "target.delegatecall()",
+      "weight": 30
+    },
+    {
+      "rule_id": "RULE003",
+      "rule_name": "CEI Violation",
+      "severity": "High",
+      "message": "Checks-Effects-Interactions violation: external call before state write",
+      "function": "withdraw",
+      "contract": "VulnerableBank",
+      "line": 19,
+      "target": "balances,owner",
+      "detail": "External call at statement 2, state write at 4",
+      "weight": 25
+    },
+    {
+      "rule_id": "RULE004",
+      "rule_name": "Reentrancy Risk",
+      "severity": "Critical",
+      "message": "Possible Reentrancy: state update after external call",
+      "function": "withdraw",
+      "contract": "VulnerableBank",
+      "line": 19,
+      "target": "withdraw",
+      "detail": "External call at stmt 2, sensitive update at stmt 4",
+      "weight": 40
+    },
+    {
+      "rule_id": "RULE005",
+      "rule_name": "Missing Access Control",
+      "severity": "High",
+      "message": "Missing Access Control on asset transfer function",
+      "function": "deposit",
+      "contract": "VulnerableBank",
+      "line": 15,
+      "target": "deposit",
+      "detail": "Public asset function 'deposit' has no onlyOwner/owner modifier",
+      "weight": 20
+    },
+    {
+      "rule_id": "RULE005",
+      "rule_name": "Missing Access Control",
+      "severity": "High",
+      "message": "Missing Access Control on asset transfer function",
+      "function": "withdraw",
+      "contract": "VulnerableBank",
+      "line": 19,
+      "target": "withdraw",
+      "detail": "Public asset function 'withdraw' has no onlyOwner/owner modifier",
+      "weight": 20
+    },
+    {
+      "rule_id": "RULE005",
+      "rule_name": "Missing Access Control",
+      "severity": "High",
+      "message": "Missing Access Control on asset transfer function",
+      "function": "emergencyWithdraw",
+      "contract": "VulnerableBank",
+      "line": 26,
+      "target": "emergencyWithdraw",
+      "detail": "Public asset function 'emergencyWithdraw' has no onlyOwner/owner modifier",
+      "weight": 20
+    }
+  ],
+  "asset_functions": [
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: deposit",
+      "function": "deposit",
+      "contract": "VulnerableBank",
+      "line": 15,
+      "target": "deposit",
+      "detail": "visibility=public, mutability=payable",
+      "weight": 0
+    },
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: withdraw",
+      "function": "withdraw",
+      "contract": "VulnerableBank",
+      "line": 19,
+      "target": "withdraw",
+      "detail": "visibility=public, mutability=nonpayable",
+      "weight": 0
+    },
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: emergencyWithdraw",
+      "function": "emergencyWithdraw",
+      "contract": "VulnerableBank",
+      "line": 26,
+      "target": "emergencyWithdraw",
+      "detail": "visibility=public, mutability=nonpayable",
+      "weight": 0
+    }
+  ],
+  "summary": {
+    "contracts": 1,
+    "functions": 6,
+    "state_variables": 2,
+    "calls": 9
+  },
+  "charts": {
+    "risk_level": "Critical",
+    "score": 0,
+    "severity_distribution": {
+      "Medium": 3,
+      "High": 5,
+      "Critical": 1
+    },
+    "rule_hits": {
+      "RULE001": 3,
+      "RULE002": 1,
+      "RULE003": 1,
+      "RULE004": 1,
+      "RULE005": 3
+    },
+    "asset_function_count": 3,
+    "call_graph": {
+      "nodes": [
+        {
+          "id": "VulnerableBank.constructor",
+          "name": "VulnerableBank.constructor",
+          "symbolSize": 24,
+          "category": 1,
+          "value": "constructor"
+        },
+        {
+          "id": "VulnerableBank.deposit",
+          "name": "VulnerableBank.deposit",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "deposit"
+        },
+        {
+          "id": "VulnerableBank.withdraw",
+          "name": "VulnerableBank.withdraw",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "withdraw"
+        },
+        {
+          "id": "VulnerableBank.emergencyWithdraw",
+          "name": "VulnerableBank.emergencyWithdraw",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "emergencyWithdraw"
+        },
+        {
+          "id": "VulnerableBank.sendReward",
+          "name": "VulnerableBank.sendReward",
+          "symbolSize": 24,
+          "category": 1,
+          "value": "sendReward"
+        },
+        {
+          "id": "VulnerableBank.delegateOps",
+          "name": "VulnerableBank.delegateOps",
+          "symbolSize": 24,
+          "category": 1,
+          "value": "delegateOps"
+        },
+        {
+          "id": "require",
+          "name": "require",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "require"
+        },
+        {
+          "id": "msg.sender.call.value(amount)",
+          "name": "msg.sender.call.value(amount)",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "msg.sender.call.value(amount)"
+        },
+        {
+          "id": "msg.sender.call.value",
+          "name": "msg.sender.call.value",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "msg.sender.call.value"
+        },
+        {
+          "id": "address",
+          "name": "address",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "address"
+        },
+        {
+          "id": "payable(msg.sender).transfer",
+          "name": "payable(msg.sender).transfer",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "payable(msg.sender).transfer"
+        },
+        {
+          "id": "payable",
+          "name": "payable",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "payable"
+        },
+        {
+          "id": "to.transfer",
+          "name": "to.transfer",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "to.transfer"
+        },
+        {
+          "id": "target.delegatecall",
+          "name": "target.delegatecall",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "target.delegatecall"
+        }
+      ],
+      "links": [
+        {
+          "source": "VulnerableBank.withdraw",
+          "target": "require",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "VulnerableBank.withdraw",
+          "target": "msg.sender.call.value(amount)",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "VulnerableBank.withdraw",
+          "target": "msg.sender.call.value",
+          "label": {
+            "show": true,
+            "formatter": "value_call"
+          }
+        },
+        {
+          "source": "VulnerableBank.emergencyWithdraw",
+          "target": "address",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "VulnerableBank.emergencyWithdraw",
+          "target": "payable(msg.sender).transfer",
+          "label": {
+            "show": true,
+            "formatter": "dangerous_transfer"
+          }
+        },
+        {
+          "source": "VulnerableBank.emergencyWithdraw",
+          "target": "payable",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "VulnerableBank.sendReward",
+          "target": "to.transfer",
+          "label": {
+            "show": true,
+            "formatter": "dangerous_transfer"
+          }
+        },
+        {
+          "source": "VulnerableBank.delegateOps",
+          "target": "target.delegatecall",
+          "label": {
+            "show": true,
+            "formatter": "low_level_call"
+          }
+        }
+      ],
+      "categories": [
+        {
+          "name": ""
+        },
+        {
+          "name": "VulnerableBank"
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "contracts": [
+      {
+        "name": "VulnerableBank",
+        "kind": "contract",
+        "line": 7,
+        "bases": [],
+        "has_ownable": false
+      }
+    ],
+    "functions": [
+      {
+        "name": "constructor",
+        "contract": "VulnerableBank",
+        "visibility": "default",
+        "state_mutability": "nonpayable",
+        "line": 11,
+        "modifiers": [],
+        "is_asset_function": false,
+        "has_access_control": false
+      },
+      {
+        "name": "deposit",
+        "contract": "VulnerableBank",
+        "visibility": "public",
+        "state_mutability": "payable",
+        "line": 15,
+        "modifiers": [],
+        "is_asset_function": true,
+        "has_access_control": false
+      },
+      {
+        "name": "withdraw",
+        "contract": "VulnerableBank",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 19,
+        "modifiers": [],
+        "is_asset_function": true,
+        "has_access_control": false
+      },
+      {
+        "name": "emergencyWithdraw",
+        "contract": "VulnerableBank",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 26,
+        "modifiers": [],
+        "is_asset_function": true,
+        "has_access_control": false
+      },
+      {
+        "name": "sendReward",
+        "contract": "VulnerableBank",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 31,
+        "modifiers": [],
+        "is_asset_function": false,
+        "has_access_control": false
+      },
+      {
+        "name": "delegateOps",
+        "contract": "VulnerableBank",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 35,
+        "modifiers": [],
+        "is_asset_function": false,
+        "has_access_control": false
+      }
+    ],
+    "variables": [
+      {
+        "name": "balances",
+        "contract": "VulnerableBank",
+        "type_name": "mapping",
+        "line": 8,
+        "is_state": true
+      },
+      {
+        "name": "owner",
+        "contract": "VulnerableBank",
+        "type_name": "address",
+        "line": 9,
+        "is_state": true
+      }
+    ],
+    "modifiers": [],
+    "events": [],
+    "calls": [
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "require",
+        "line": 20,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "msg.sender.call.value(amount)",
+        "line": 21,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "msg.sender.call.value",
+        "line": 21,
+        "call_type": "value_call"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "require",
+        "line": 22,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "emergencyWithdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "address",
+        "line": 27,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "emergencyWithdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "payable(msg.sender).transfer",
+        "line": 28,
+        "call_type": "dangerous_transfer"
+      },
+      {
+        "caller_function": "emergencyWithdraw",
+        "caller_contract": "VulnerableBank",
+        "callee": "payable",
+        "line": 28,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "sendReward",
+        "caller_contract": "VulnerableBank",
+        "callee": "to.transfer",
+        "line": 32,
+        "call_type": "dangerous_transfer"
+      },
+      {
+        "caller_function": "delegateOps",
+        "caller_contract": "VulnerableBank",
+        "callee": "target.delegatecall",
+        "line": 36,
+        "call_type": "low_level_call"
+      }
+    ],
+    "state_variables": [
+      {
+        "name": "balances",
+        "contract": "VulnerableBank",
+        "type_name": "mapping",
+        "line": 8,
+        "is_state": true
+      },
+      {
+        "name": "owner",
+        "contract": "VulnerableBank",
+        "type_name": "address",
+        "line": 9,
+        "is_state": true
+      }
+    ]
+  }
+}

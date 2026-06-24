@@ -1,0 +1,415 @@
+{
+  "filename": "704b554b_SafeVault.sol",
+  "generated_at": "2026-06-24T02:58:43.085282+00:00",
+  "score": 40,
+  "risk": "High",
+  "finding_count": 4,
+  "asset_function_count": 3,
+  "findings": [
+    {
+      "rule_id": "RULE001",
+      "rule_name": "Dangerous Transfer",
+      "severity": "Medium",
+      "message": "Dangerous ETH transfer via .call{value:}",
+      "function": "withdraw",
+      "contract": "SafeVault",
+      "line": 24,
+      "target": "msg.sender",
+      "detail": "msg.sender.call{value: ...}",
+      "weight": 10
+    },
+    {
+      "rule_id": "RULE001",
+      "rule_name": "Dangerous Transfer",
+      "severity": "Medium",
+      "message": "Dangerous ETH transfer via .call{value:}",
+      "function": "ownerWithdraw",
+      "contract": "SafeVault",
+      "line": 30,
+      "target": "owner",
+      "detail": "owner.call{value: ...}",
+      "weight": 10
+    },
+    {
+      "rule_id": "RULE005",
+      "rule_name": "Missing Access Control",
+      "severity": "High",
+      "message": "Missing Access Control on asset transfer function",
+      "function": "deposit",
+      "contract": "SafeVault",
+      "line": 17,
+      "target": "deposit",
+      "detail": "Public asset function 'deposit' has no onlyOwner/owner modifier",
+      "weight": 20
+    },
+    {
+      "rule_id": "RULE005",
+      "rule_name": "Missing Access Control",
+      "severity": "High",
+      "message": "Missing Access Control on asset transfer function",
+      "function": "withdraw",
+      "contract": "SafeVault",
+      "line": 21,
+      "target": "withdraw",
+      "detail": "Public asset function 'withdraw' has no onlyOwner/owner modifier",
+      "weight": 20
+    }
+  ],
+  "asset_functions": [
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: deposit",
+      "function": "deposit",
+      "contract": "SafeVault",
+      "line": 17,
+      "target": "deposit",
+      "detail": "visibility=public, mutability=payable",
+      "weight": 0
+    },
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: withdraw",
+      "function": "withdraw",
+      "contract": "SafeVault",
+      "line": 21,
+      "target": "withdraw",
+      "detail": "visibility=public, mutability=nonpayable",
+      "weight": 0
+    },
+    {
+      "rule_id": "RULE006",
+      "rule_name": "Asset Transfer Functions",
+      "severity": "Info",
+      "message": "Asset-related function identified: ownerWithdraw",
+      "function": "ownerWithdraw",
+      "contract": "SafeVault",
+      "line": 28,
+      "target": "ownerWithdraw",
+      "detail": "visibility=public, mutability=nonpayable",
+      "weight": 0
+    }
+  ],
+  "summary": {
+    "contracts": 1,
+    "functions": 4,
+    "state_variables": 2,
+    "calls": 9
+  },
+  "charts": {
+    "risk_level": "High",
+    "score": 40,
+    "severity_distribution": {
+      "Medium": 2,
+      "High": 2
+    },
+    "rule_hits": {
+      "RULE001": 2,
+      "RULE005": 2
+    },
+    "asset_function_count": 3,
+    "call_graph": {
+      "nodes": [
+        {
+          "id": "SafeVault.constructor",
+          "name": "SafeVault.constructor",
+          "symbolSize": 24,
+          "category": 1,
+          "value": "constructor"
+        },
+        {
+          "id": "SafeVault.deposit",
+          "name": "SafeVault.deposit",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "deposit"
+        },
+        {
+          "id": "SafeVault.withdraw",
+          "name": "SafeVault.withdraw",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "withdraw"
+        },
+        {
+          "id": "SafeVault.ownerWithdraw",
+          "name": "SafeVault.ownerWithdraw",
+          "symbolSize": 36,
+          "category": 1,
+          "value": "ownerWithdraw"
+        },
+        {
+          "id": "require",
+          "name": "require",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "require"
+        },
+        {
+          "id": "msg.sender.call.value(amount)",
+          "name": "msg.sender.call.value(amount)",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "msg.sender.call.value(amount)"
+        },
+        {
+          "id": "msg.sender.call.value",
+          "name": "msg.sender.call.value",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "msg.sender.call.value"
+        },
+        {
+          "id": "address",
+          "name": "address",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "address"
+        },
+        {
+          "id": "owner.call.value(amount)",
+          "name": "owner.call.value(amount)",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "owner.call.value(amount)"
+        },
+        {
+          "id": "owner.call.value",
+          "name": "owner.call.value",
+          "symbolSize": 24,
+          "category": 0,
+          "value": "owner.call.value"
+        }
+      ],
+      "links": [
+        {
+          "source": "SafeVault.withdraw",
+          "target": "require",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "SafeVault.withdraw",
+          "target": "msg.sender.call.value(amount)",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "SafeVault.withdraw",
+          "target": "msg.sender.call.value",
+          "label": {
+            "show": true,
+            "formatter": "value_call"
+          }
+        },
+        {
+          "source": "SafeVault.ownerWithdraw",
+          "target": "require",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "SafeVault.ownerWithdraw",
+          "target": "address",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "SafeVault.ownerWithdraw",
+          "target": "owner.call.value(amount)",
+          "label": {
+            "show": true,
+            "formatter": "normal"
+          }
+        },
+        {
+          "source": "SafeVault.ownerWithdraw",
+          "target": "owner.call.value",
+          "label": {
+            "show": true,
+            "formatter": "value_call"
+          }
+        }
+      ],
+      "categories": [
+        {
+          "name": ""
+        },
+        {
+          "name": "SafeVault"
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "contracts": [
+      {
+        "name": "SafeVault",
+        "kind": "contract",
+        "line": 4,
+        "bases": [],
+        "has_ownable": false
+      }
+    ],
+    "functions": [
+      {
+        "name": "constructor",
+        "contract": "SafeVault",
+        "visibility": "default",
+        "state_mutability": "nonpayable",
+        "line": 13,
+        "modifiers": [],
+        "is_asset_function": false,
+        "has_access_control": false
+      },
+      {
+        "name": "deposit",
+        "contract": "SafeVault",
+        "visibility": "public",
+        "state_mutability": "payable",
+        "line": 17,
+        "modifiers": [],
+        "is_asset_function": true,
+        "has_access_control": false
+      },
+      {
+        "name": "withdraw",
+        "contract": "SafeVault",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 21,
+        "modifiers": [],
+        "is_asset_function": true,
+        "has_access_control": false
+      },
+      {
+        "name": "ownerWithdraw",
+        "contract": "SafeVault",
+        "visibility": "public",
+        "state_mutability": "nonpayable",
+        "line": 28,
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "is_asset_function": true,
+        "has_access_control": true
+      }
+    ],
+    "variables": [
+      {
+        "name": "balances",
+        "contract": "SafeVault",
+        "type_name": "mapping",
+        "line": 5,
+        "is_state": true
+      },
+      {
+        "name": "owner",
+        "contract": "SafeVault",
+        "type_name": "address",
+        "line": 6,
+        "is_state": true
+      }
+    ],
+    "modifiers": [
+      {
+        "name": "onlyOwner",
+        "contract": "SafeVault",
+        "line": 8
+      }
+    ],
+    "events": [],
+    "calls": [
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "SafeVault",
+        "callee": "require",
+        "line": 22,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "SafeVault",
+        "callee": "msg.sender.call.value(amount)",
+        "line": 24,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "SafeVault",
+        "callee": "msg.sender.call.value",
+        "line": 24,
+        "call_type": "value_call"
+      },
+      {
+        "caller_function": "withdraw",
+        "caller_contract": "SafeVault",
+        "callee": "require",
+        "line": 25,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "ownerWithdraw",
+        "caller_contract": "SafeVault",
+        "callee": "require",
+        "line": 29,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "ownerWithdraw",
+        "caller_contract": "SafeVault",
+        "callee": "address",
+        "line": 29,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "ownerWithdraw",
+        "caller_contract": "SafeVault",
+        "callee": "owner.call.value(amount)",
+        "line": 30,
+        "call_type": "normal"
+      },
+      {
+        "caller_function": "ownerWithdraw",
+        "caller_contract": "SafeVault",
+        "callee": "owner.call.value",
+        "line": 30,
+        "call_type": "value_call"
+      },
+      {
+        "caller_function": "ownerWithdraw",
+        "caller_contract": "SafeVault",
+        "callee": "require",
+        "line": 31,
+        "call_type": "normal"
+      }
+    ],
+    "state_variables": [
+      {
+        "name": "balances",
+        "contract": "SafeVault",
+        "type_name": "mapping",
+        "line": 5,
+        "is_state": true
+      },
+      {
+        "name": "owner",
+        "contract": "SafeVault",
+        "type_name": "address",
+        "line": 6,
+        "is_state": true
+      }
+    ]
+  }
+}
